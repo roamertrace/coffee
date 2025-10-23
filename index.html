@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Handcraft Coffee | 品牌形象首頁</title>
+  <style>
+    /* ===== Reset & Base ===== */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Noto Sans TC", "Segoe UI", sans-serif;
+      background-color: #faf7f2;
+      color: #3a2b1a;
+      overflow-x: hidden;
+    }
+    h1, h2, h3 { font-weight: 600; }
+    img { display: block; width: 100%; height: auto; }
+
+    /* ===== Hero Section ===== */
+    .hero {
+      position: relative;
+      background: url('hero.jpg') center/cover no-repeat;
+      height: 90vh;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(30, 20, 10, 0.55);
+      backdrop-filter: blur(2px);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      letter-spacing: 1.5px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #f5ede5;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      background-color: #c8a77c;
+      color: #fff;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 25px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #b18b63;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    /* ===== Section Wrapper ===== */
+    section {
+      padding: 80px 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    section h2 {
+      text-align: center;
+      color: #6e4c2b;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+
+    section p {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto;
+      color: #4c3a26;
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    /* ===== About ===== */
+    .about {
+      background: #fff;
+      border-radius: 20px;
+      padding: 60px 40px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+      margin-top: -80px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ===== Philosophy (Text + Image) ===== */
+    .philosophy {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 50px;
+      align-items: center;
+      margin-top: 60px;
+    }
+
+    .philosophy img {
+      flex: 1 1 350px;
+      border-radius: 16px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+      object-fit: cover;
+      aspect-ratio: 3/4;
+      transition: transform 0.3s ease;
+    }
+
+    .philosophy img:hover { transform: scale(1.03); }
+
+    .philosophy-text {
+      flex: 1 1 400px;
+    }
+
+    .philosophy-text h3 {
+      color: #7b4a2f;
+      margin-bottom: 12px;
+      font-size: 1.4rem;
+    }
+
+    /* ===== Product Gallery ===== */
+    .products {
+      background: #fffaf5;
+      border-radius: 20px;
+      box-shadow: 0 6px 16px rgba(60,40,20,0.1);
+      margin-top: 80px;
+      padding: 60px 30px;
+      text-align: center;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .product-item {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 6px 16px rgba(60,40,20,0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .product-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 22px rgba(60,40,20,0.25);
+    }
+
+    .product-item img {
+      object-fit: cover;
+      aspect-ratio: 3/4;
+      filter: brightness(0.97);
+      transition: filter 0.3s ease;
+    }
+
+    .product-item:hover img { filter: brightness(1.1); }
+
+    .product-caption {
+      padding: 15px;
+      font-weight: 500;
+      color: #4b3a2b;
+      font-size: 1rem;
+    }
+
+    /* ===== Store Experience ===== */
+    .store {
+      margin-top: 80px;
+      background: linear-gradient(135deg, #f2e1cf, #faf6f2);
+      border-radius: 20px;
+      padding: 70px 30px;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(60,40,20,0.1);
+    }
+
+    .store-images {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .store-images img {
+      width: 260px;
+      border-radius: 16px;
+      box-shadow: 0 6px 16px rgba(60,40,20,0.15);
+      object-fit: cover;
+      aspect-ratio: 3/4;
+      transition: transform 0.3s ease;
+    }
+
+    .store-images img:hover { transform: scale(1.03); }
+
+    /* ===== Contact ===== */
+    .contact {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 6px 16px rgba(100, 60, 20, 0.15);
+      padding: 60px 30px;
+      text-align: center;
+      margin-top: 80px;
+      max-width: 800px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      text-align: left;
+      margin-top: 20px;
+    }
+
+    label { color: #5a3e2b; font-weight: bold; }
+    input, textarea {
+      border: 1px solid #d2b48c;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 1rem;
+      background-color: #fff;
+      box-shadow: inset 0 2px 4px rgba(100, 60, 20, 0.1);
+    }
+
+    #thankYouMessage {
+      margin-top: 20px;
+      color: #7b4a2f;
+      font-size: 1.2rem;
+      background-color: #f3e1d0;
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 10px;
+      box-shadow: 0 3px 6px rgba(60, 40, 20, 0.15);
+    }
+
+    .hidden { display: none; }
+
+    /* ===== Footer ===== */
+    footer {
+      text-align: center;
+      background-color: #3b2c23;
+      color: #e6d5c3;
+      padding: 25px;
+      font-size: 0.9rem;
+      margin-top: 100px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 800px) {
+      .philosophy { flex-direction: column; }
+      .philosophy img { width: 90%; }
+      section { padding: 60px 15px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== Hero Section ===== -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Handcraft Coffee</h1>
+      <p>讓時間、熱情與香氣，共同釀造一杯專屬於你的咖啡。</p>
+      <button class="btn">探索品牌故事</button>
+    </div>
+  </section>
+
+  <!-- ===== 品牌理念 ===== -->
+  <section class="about">
+    <h2>品牌理念</h2>
+    <p>
+      Handcraft Coffee 相信，咖啡不僅是一種飲品，更是一種生活態度。  
+      我們從世界各地尋找風味獨特的小農咖啡豆，堅持以手工挑選與慢火烘焙呈現最純粹的香氣。  
+      每一杯，都代表著對土地的尊重、對職人的敬意、對生活的熱愛。
+    </p>
+  </section>
+
+  <!-- ===== 烘焙哲學 ===== -->
+  <section class="philosophy">
+    <div class="philosophy-text">
+      <h3>烘焙哲學</h3>
+      <p>
+        我們的烘焙師相信，溫度是一種語言。  
+        在緩慢的時間裡，火候牽引出豆子的層次，香氣化作柔和的旋律。  
+        每一顆豆子都有靈魂，我們讓它在烘焙中訴說故事。  
+        無論是帶有果酸的衣索比亞、或焦糖厚韻的哥倫比亞，  
+        都能在 Handcraft Coffee 的烘焙曲線裡找到最完美的節奏。
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== 主打商品 ===== -->
+  <section class="products">
+    <h2>主打商品</h2>
+    <div class="product-grid">
+      <div class="product-item">
+        <img src="beans.jpg" alt="咖啡豆">
+        <div class="product-caption">精品手烘豆</div>
+      </div>
+      <div class="product-item">
+        <img src="dripbag.jpg" alt="濾掛咖啡">
+        <div class="product-caption">濾掛咖啡組</div>
+      </div>
+      <div class="product-item">
+        <img src="latte.jpg" alt="拿鐵咖啡">
+        <div class="product-caption">經典拿鐵系列</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 門市氛圍 ===== -->
+  <section class="store">
+    <h2>門市氛圍</h2>
+    <p>
+      我們的每間門市，都是「城市裡的一處安靜角落」。  
+      木質香氣、柔光燈影、手作咖啡的聲音，共同構築出療癒的空間。  
+      不論你是旅人、創作者，還是單純想暫時離開喧囂，  
+      在這裡都能找到屬於你的那杯溫度。
+    </p>
+    <div class="store-images">
+      <img src="store1.jpg" alt="門市1">
+      <img src="store2.jpg" alt="門市2">
+      <img src="store3.jpg" alt="門市3">
+    </div>
+  </section>
+
+  <!-- ===== 聯絡我們 ===== -->
+  <section class="contact">
+    <h2>聯絡我們</h2>
+    <p>想了解合作、批發或品牌資訊？請留下訊息，我們將盡快回覆。</p>
+    <form id="contactForm">
+      <label for="name">姓名：</label>
+      <input type="text" id="name" name="name" placeholder="請輸入您的姓名" required>
+      <label for="email">Email：</label>
+      <input type="email" id="email" name="email" placeholder="請輸入您的Email" required>
+      <label for="message">留言內容：</label>
+      <textarea id="message" name="message" rows="4" placeholder="請留下您的訊息"></textarea>
+      <button class="btn" type="submit">送出</button>
+    </form>
+    <p id="thankYouMessage" class="hidden">☕ 感謝您對咖啡的熱愛！我們將盡快與您聯繫。</p>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <p>© 2025 Handcraft Coffee | Crafted with Passion & Precision</p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const form = document.getElementById("contactForm");
+      const thankYouMessage = document.getElementById("thankYouMessage");
+      form.addEventListener("submit", function(e) {
+        e.preventDefault();
+        form.reset();
+        thankYouMessage.classList.remove("hidden");
+        setTimeout(() => thankYouMessage.classList.add("hidden"), 4000);
+      });
+    });
+  </script>
+
+</body>
+</html>
